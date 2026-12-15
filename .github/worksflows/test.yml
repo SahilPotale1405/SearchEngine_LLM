@@ -1,6 +1,6 @@
 name: Test GitHub Actions
 
-'on':
+on:
   push:
     branches:
       - main
