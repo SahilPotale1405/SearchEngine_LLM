@@ -1,18 +1,24 @@
 name: Sync to Hugging Face hub
-on:
+
+'on':
   push:
-    branches: [main]
+    branches:
+      - main
   workflow_dispatch:
 
 jobs:
   sync-to-hub:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v3
+      - name: Checkout repository
+        uses: actions/checkout@v4
         with:
           fetch-depth: 0
           lfs: true
-      - name: Push to hub
+
+      - name: Push to Hugging Face
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
-        run: git push https://SahilPotale:$HF_TOKEN@huggingface.co/spaces/SahilPotale/Search_Engine_LLM main
+        run: |
+          git push https://SahilPotale:$HF_TOKEN@huggingface.co/spaces/SahilPotale/Search_Engine_LLM main
