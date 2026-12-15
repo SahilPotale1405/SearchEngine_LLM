@@ -21,4 +21,4 @@ jobs:
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
-          git push https://SahilPotale:$HF_TOKEN@huggingface.co/spaces/SahilPotale/Search_Engine_LLM main
+          git push --force https://SahilPotale:$HF_TOKEN@huggingface.co/spaces/SahilPotale/Search_Engine_LLM main
