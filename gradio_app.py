@@ -1,6 +1,6 @@
 import os
 import gradio as gr
-
+import spaces
 from dotenv import load_dotenv
 from langchain_groq import ChatGroq
 
@@ -25,7 +25,9 @@ from langchain_core.prompts import (
     MessagesPlaceholder
 )
 
-
+@spaces.GPU
+def gpu_placeholder():
+    return "This application uses an external API and does not need GPU computation."
 # Load environment variables
 load_dotenv()
 
